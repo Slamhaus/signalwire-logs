@@ -113,14 +113,6 @@ This app avoids both problems:
 Rate limits and temporary errors from the API are retried automatically with backoff. To fetch
 faster, raise `SYNC_CONCURRENCY` in `.env`. Lower it if you see rate-limit errors.
 
-To measure sync and query speed on your machine without touching your account, run the built-in
-load test against a simulated API:
-
-```sh
-npm run loadtest -- 600000 3 250 4 voice      # logs, days, ms per request, concurrency, kind
-npm run loadtest -- 600000 3 250 4 messages
-```
-
 ## Configuration
 
 All settings go in `.env`.

@@ -9,7 +9,6 @@
   },
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning server.js",
-    "loadtest": "node --disable-warning=ExperimentalWarning scripts/loadtest.js",
     "reset-cache": "node -e \"require('node:fs').rmSync('data',{recursive:true,force:true});console.log('Cache cleared')\""
   }
 }
