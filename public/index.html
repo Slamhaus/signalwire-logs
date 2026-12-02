@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SignalWire Logs</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234fd1c5' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M3 12h3l3-8 6 16 3-8h3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Logs</h1>
+      <span id="space" class="space"></span>
+    </div>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Log type">
+      <button type="button" role="tab" data-view="voice">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+        Voice
+      </button>
+      <button type="button" role="tab" data-view="messages">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Messaging
+      </button>
+    </nav>
+    <div class="topbar-right">
+      <span id="sync-status" class="sync-status" aria-live="polite"></span>
+      <div class="seg" id="tz-toggle" role="group" aria-label="Time zone">
+        <button type="button" data-tz="local">Local</button>
+        <button type="button" data-tz="utc">UTC</button>
+      </div>
+      <button type="button" id="refresh" class="btn" title="Fetch new calls. Shift+click to re-download the whole window.">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>
+        Refresh
+      </button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" role="alert" hidden></div>
+
+  <main>
+    <section class="panel controls">
+      <div class="row">
+        <div class="seg" id="ranges" role="group" aria-label="Time range">
+          <button type="button" data-range="1h">1h</button>
+          <button type="button" data-range="24h">24h</button>
+          <button type="button" data-range="7d">7d</button>
+          <button type="button" data-range="30d">30d</button>
+          <button type="button" data-range="90d">90d</button>
+          <button type="button" data-range="1y">1y</button>
+          <button type="button" data-range="custom">Custom</button>
+        </div>
+        <form id="custom-range" class="custom-range" hidden>
+          <input type="datetime-local" id="from" aria-label="From" required>
+          <span>to</span>
+          <input type="datetime-local" id="to" aria-label="To" required>
+          <button type="submit" class="btn">Apply</button>
+        </form>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+
+      <div class="row filters">
+        <div id="facet-filters" class="facet-filters"></div>
+        <div class="dur" id="dur">
+          <span>Duration</span>
+          <input id="minDur" type="number" min="0" step="1" placeholder="min s" aria-label="Minimum duration in seconds">
+          <span>to</span>
+          <input id="maxDur" type="number" min="0" step="1" placeholder="max s" aria-label="Maximum duration in seconds">
+        </div>
+        <label class="check"><input type="checkbox" id="charged"> Charged only</label>
+        <label class="check" id="group-wrap" title="Show each call once, with its forwarded and dialed legs nested under it"><input type="checkbox" id="group"> Group call legs</label>
+        <button type="button" id="clear" class="link-btn" hidden>Clear filters</button>
+        <span class="spacer"></span>
+        <a id="export" class="btn primary" href="#" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+          Export CSV
+        </a>
+      </div>
+    </section>
+
+    <section class="stats" id="stats" aria-label="Summary"></section>
+
+    <section class="panel chart-panel">
+      <div class="chart-head">
+        <h2><span id="chart-title"></span> <span id="bucket-label" class="muted"></span></h2>
+        <div class="legend" id="legend" aria-label="Legend"></div>
+      </div>
+      <div id="chart" class="chart" role="img"></div>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="table-wrap">
+        <table class="logs">
+          <thead><tr id="head-row"></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="pager" id="pager"></div>
+    </section>
+  </main>
+
+  <div id="scrim" class="scrim" hidden></div>
+  <aside id="drawer" class="drawer" aria-label="Details" hidden></aside>
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

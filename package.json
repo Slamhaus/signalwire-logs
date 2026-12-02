@@ -1,0 +1,15 @@
+{
+  "name": "signalwire-logs",
+  "version": "1.0.0",
+  "description": "A faster, filterable dashboard for SignalWire voice and messaging logs",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "loadtest": "node --disable-warning=ExperimentalWarning scripts/loadtest.js",
+    "reset-cache": "node -e \"require('node:fs').rmSync('data',{recursive:true,force:true});console.log('Cache cleared')\""
+  }
+}
